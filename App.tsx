@@ -4,30 +4,28 @@ const ESTILOS = {
   contenedor: {
     flex: 1,
     justifyContent: 'center' as const,
-    alignItems: 'center' as const,
     padding: 20,
-    gap: 12,
-    backgroundColor: '#F9FAFB',
+    gap: 10,
+    backgroundColor: '#F3F4F6',
   },
   titulo: {
-    color: '#1E40AF',
-    fontSize: 30,
+    color: '#0F172A',
+    fontSize: 28,
     fontFamily: 'serif',
     fontWeight: 'bold' as const,
+    textAlign: 'center' as const,
   },
-  subtitulo: {
-    color: '#4B5563',
-    fontSize: 18,
+  bienvenida: {
+    color: '#334155',
+    fontSize: 17,
     fontFamily: 'sans-serif',
-    marginBottom: 12,
+    textAlign: 'center' as const,
+    marginBottom: 14,
   },
   boton: {
-    paddingVertical: 12,
-    paddingHorizontal: 18,
+    padding: 12,
     borderRadius: 8,
     alignItems: 'center' as const,
-    width: '100%' as const,
-    maxWidth: 300,
   },
   botonTexto: {
     color: '#FFFFFF',
@@ -37,24 +35,24 @@ const ESTILOS = {
   },
 };
 
-const OPCIONES = [
-  { label: 'Mis cursos', titulo: 'Cursos', texto: 'Aquí estarán tus cursos', fondo: '#2563EB' },
-  { label: 'Tareas', titulo: 'Tareas', texto: 'Aquí estarán tus tareas', fondo: '#0284C7' },
-  { label: 'Perfil', titulo: 'Perfil', texto: 'Aquí estará tu perfil', fondo: '#1D4ED8' },
+const ITEMS = [
+  { titulo: 'Oferta académica', texto: 'Bachillerato en ciencias y técnico.', fondo: '#1D4ED8' },
+  { titulo: 'Horarios', texto: 'Entramos a las 7:00 y salimos a la 1:30.', fondo: '#0F766E' },
+  { titulo: 'Contacto', texto: 'Escríbenos a secretaria@institucion.edu', fondo: '#334155' },
 ];
 
 export default function App() {
   return (
     <View style={ESTILOS.contenedor}>
-      <Text style={ESTILOS.titulo}>EDUAPP</Text>
-      <Text style={ESTILOS.subtitulo}>Menú principal</Text>
-      {OPCIONES.map((op) => (
+      <Text style={ESTILOS.titulo}>Técnico Salesiano</Text>
+      <Text style={ESTILOS.bienvenida}>Bienvenidos, qué bueno tenerlos por acá</Text>
+      {ITEMS.map((item) => (
         <Pressable
-          key={op.label}
-          onPress={() => Alert.alert(op.titulo, op.texto)}
-          style={[ESTILOS.boton, { backgroundColor: op.fondo }]}
+          key={item.titulo}
+          onPress={() => Alert.alert(item.titulo, item.texto)}
+          style={[ESTILOS.boton, { backgroundColor: item.fondo }]}
         >
-          <Text style={ESTILOS.botonTexto}>{op.label}</Text>
+          <Text style={ESTILOS.botonTexto}>{item.titulo}</Text>
         </Pressable>
       ))}
     </View>
