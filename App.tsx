@@ -15,9 +15,9 @@ const ESTILOS = {
     fontWeight: 'bold' as const,
     textAlign: 'center' as const,
   },
-  bienvenida: {
-    color: '#334155',
-    fontSize: 17,
+  nombre: {
+    color: '#475569',
+    fontSize: 18,
     fontFamily: 'sans-serif',
     textAlign: 'center' as const,
     marginBottom: 14,
@@ -35,24 +35,24 @@ const ESTILOS = {
   },
 };
 
-const ITEMS = [
-  { titulo: 'Oferta académica', texto: 'Bachillerato en ciencias y técnico.', fondo: '#1D4ED8' },
-  { titulo: 'Horarios', texto: 'Entramos a las 7:00 y salimos a la 1:30.', fondo: '#0F766E' },
-  { titulo: 'Contacto', texto: 'Escríbenos a secretaria@institucion.edu', fondo: '#334155' },
+const SECCIONES = [
+  { etiqueta: 'Clases', alerta: 'Hoy toca mate a las 8 y redes a las 10.', fondo: '#2563EB' },
+  { etiqueta: 'Actividades', alerta: 'Avanzar el informe y revisar apuntes.', fondo: '#7C3AED' },
+  { etiqueta: 'Recordatorios', alerta: 'Llevar el cargador y no olvidar el almuerzo.', fondo: '#059669' },
 ];
 
 export default function App() {
   return (
     <View style={ESTILOS.contenedor}>
-      <Text style={ESTILOS.titulo}>Técnico Salesiano</Text>
-      <Text style={ESTILOS.bienvenida}>Bienvenidos, qué bueno tenerlos por acá</Text>
-      {ITEMS.map((item) => (
+      <Text style={ESTILOS.titulo}>Mi agenda</Text>
+      <Text style={ESTILOS.nombre}>Nicolás Bravo</Text>
+      {SECCIONES.map((sec) => (
         <Pressable
-          key={item.titulo}
-          onPress={() => Alert.alert(item.titulo, item.texto)}
-          style={[ESTILOS.boton, { backgroundColor: item.fondo }]}
+          key={sec.etiqueta}
+          onPress={() => Alert.alert(sec.etiqueta, sec.alerta)}
+          style={[ESTILOS.boton, { backgroundColor: sec.fondo }]}
         >
-          <Text style={ESTILOS.botonTexto}>{item.titulo}</Text>
+          <Text style={ESTILOS.botonTexto}>{sec.etiqueta}</Text>
         </Pressable>
       ))}
     </View>
